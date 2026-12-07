@@ -210,7 +210,7 @@ def vm_info_short(base_url, api_key):
     os.system('cls' if os.name=='nt' else 'clear')  
 
 
-def create_and_attach_disk(base_url , api_key , vm_id, data_pool_uuid, vdisk_size, disk_interface, preallocation):
+def create_and_attach_disk(base_url , api_key , vm_id, data_pool_uuid, vdisk_size, disk_interface, preallocation, disk_cache):
     domain_name=get_domain_info(base_url , api_key , vm_id)
     disk_name=domain_name["verbose_name"] + "_" + secrets.token_hex(5) #generates unique hex id. this method can generate ~million unique ids
     url = f"http://{base_url}/api/domains/{vm_id}/create-attach-vdisk/"
@@ -224,6 +224,7 @@ def create_and_attach_disk(base_url , api_key , vm_id, data_pool_uuid, vdisk_siz
         "size": vdisk_size,
         "datapool": data_pool_uuid,
         "target_bus": disk_interface, #"virtio"
+        "driver_cache": disk_cache
     }
     with Progress(SpinnerColumn(), TextColumn("[progress.description]{task.description}")) as progress:
         task = progress.add_task("Creating and attaching vDisk...", total=None)

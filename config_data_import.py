@@ -92,6 +92,7 @@ def config_import(config_relative_path):
         disk_interface = config.get('VM_Options' , 'disk_interface')    
         preallocation = config.get('VM_Options' , 'preallocation')
         iso_name=get_iso_name(base_url, api_key, iso_uuid)
+        disk_cache = config.get('VM_Options' , 'disk_cache')  
     else:
         console.print("[bold yellow]Applying default values to Virtual Machine Options")
         iso_uuid = "none"
@@ -99,7 +100,7 @@ def config_import(config_relative_path):
         preallocation = "falloc"
         iso_name= "none"
         config = configparser.ConfigParser() #writing default values to config
-        config["VM_Options"] = {"disk_interface": "virtio", "preallocation": "falloc", "iso_uuid": "none"}        
+        config["VM_Options"] = {"disk_interface": "virtio", "preallocation": "falloc", "disk_cache": "none" , "iso_uuid": "none"}        
         with open(config_relative_path, "a") as configfile: # appending to existing config file
             config.write(configfile) 
 
@@ -118,7 +119,7 @@ def config_import(config_relative_path):
     for x in vm_list:
         vm_names.append(get_vm_name(base_url, api_key, x))
     
-    return skip_startup_splash, base_url, api_key, data_pool_uuid, data_pool_name, vm_list, vm_names, disk1_size, disk2_size, disk3_size, disk_interface, preallocation, iso_uuid, iso_name
+    return skip_startup_splash, base_url, api_key, data_pool_uuid, data_pool_name, vm_list, vm_names, disk1_size, disk2_size, disk3_size, disk_interface, preallocation, disk_cache, iso_uuid, iso_name
 
 def change_startup_option(config_relative_path):
     cls()

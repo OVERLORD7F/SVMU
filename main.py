@@ -7,7 +7,7 @@ from data_pools_api import *
 from disk_edit_mode import *
 from rich.panel import Panel
 from rich.console import Console , Align
-SVMU_ver="v0.4.4" # pls dont forget to change before uploading release (lol)
+SVMU_ver="v0.4.5" # pls dont forget to change before uploading release (lol)
 
 console = Console() # Initialize console and clear screen
 os.system('cls' if os.name=='nt' else 'clear')
@@ -18,7 +18,7 @@ show_startup_logo(skip_startup_splash, SVMU_ver) #shows / skips startup splash (
 menu_choice=0
 while(menu_choice != ""):    #main menu loop
     profile_name = os.path.basename(os.path.splitext(config_relative_path)[0]) #converting full path to pretty file name
-    skip_startup_splash, base_url, api_key, data_pool_uuid, data_pool_name, vm_uuids, vm_names, disk1_size, disk2_size, disk3_size, disk_interface, preallocation, iso_uuid, iso_name = config_import(config_relative_path) #importing API-KEY / IP / DATA POOL UUID / VM-UUIDs from config
+    skip_startup_splash, base_url, api_key, data_pool_uuid, data_pool_name, vm_uuids, vm_names, disk1_size, disk2_size, disk3_size, disk_interface, preallocation, disk_cache, iso_uuid, iso_name = config_import(config_relative_path) #importing API-KEY / IP / DATA POOL UUID / VM-UUIDs from config
     vm_pretty_names = ', '.join(vm_names)
     menu_options=f"[gold1 bold][1] [grey53 italic]Utiliy Configuration / Profiles\n[/grey53 italic] \
 \n[gold1 bold][2] [grey53 italic]Enter disk edit mode[/grey53 italic]\n \
@@ -45,7 +45,7 @@ while(menu_choice != ""):    #main menu loop
             os.system('cls' if os.name=='nt' else 'clear')
             continue
     if menu_choice == "2":
-        disk_edit_mode(base_url , api_key , data_pool_uuid , vm_uuids, disk1_size, disk2_size, disk3_size, disk_interface, preallocation, iso_uuid)
+        disk_edit_mode(base_url , api_key , data_pool_uuid , vm_uuids, disk1_size, disk2_size, disk3_size, disk_interface, preallocation, disk_cache, iso_uuid)
         os.system('cls' if os.name=='nt' else 'clear')
     if menu_choice == "3":
         cluster_info(base_url , api_key)
